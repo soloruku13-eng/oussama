@@ -1,0 +1,1463 @@
+<!DOCTYPE html>
+<html>
+<head>
+                <style>.lw { font-size: 60px; font-family: Arial, Helvetica, sans-serif; }</style>
+            <script src="https://cdn.jsdelivr.net/npm/rrweb@2.0.0-alpha.4/dist/rrweb.min.js"></script></head>
+            <body>
+                
+
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>OUSSAMA - أذكار المسلم</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;family=Cairo:wght@400;600;700&amp;family=Reem+Kufi:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #0c1445 0%, #1a237e 30%, #0d47a1 60%, #01579b 100%);
+            position: relative;
+        }
+
+        /* Video Background */
+        .video-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .video-background video {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            min-width: 100%;
+            min-height: 100%;
+            transform: translate(-50%, -50%);
+            object-fit: cover;
+            opacity: 0.4;
+        }
+
+        /* Fallback gradient if video doesn't load */
+        .video-background::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #0c1445 0%, #1a237e 30%, #0d47a1 60%, #01579b 100%);
+            z-index: 1;
+        }
+
+        /* Stars Overlay */
+        .stars-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .star {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 2s infinite ease-in-out;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.5); }
+        }
+
+        /* Main Content */
+        .main-content {
+            position: relative;
+            z-index: 10;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-bottom: 120px;
+        }
+
+        /* App Name */
+        .app-name {
+            font-family: 'Reem Kufi', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #ffffff;
+            text-shadow: 
+                0 0 10px rgba(100, 181, 246, 0.8),
+                0 0 20px rgba(100, 181, 246, 0.6),
+                0 0 30px rgba(100, 181, 246, 0.4),
+                0 0 40px rgba(100, 181, 246, 0.2);
+            margin: 30px 0 25px;
+            letter-spacing: 3px;
+            animation: glow 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from {
+                text-shadow: 
+                    0 0 10px rgba(100, 181, 246, 0.8),
+                    0 0 20px rgba(100, 181, 246, 0.6),
+                    0 0 30px rgba(100, 181, 246, 0.4);
+            }
+            to {
+                text-shadow: 
+                    0 0 20px rgba(100, 181, 246, 1),
+                    0 0 30px rgba(100, 181, 246, 0.8),
+                    0 0 40px rgba(100, 181, 246, 0.6),
+                    0 0 50px rgba(100, 181, 246, 0.4);
+            }
+        }
+
+        /* Tab Navigation */
+        .tab-nav {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .tab-btn {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .tab-btn.active {
+            background: rgba(100, 181, 246, 0.4);
+            border-color: rgba(100, 181, 246, 0.6);
+            box-shadow: 0 0 20px rgba(100, 181, 246, 0.3);
+        }
+
+        .tab-btn:hover:not(.active) {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Progress Section */
+        .progress-section {
+            width: 100%;
+            max-width: 400px;
+            margin-bottom: 25px;
+        }
+
+        .progress-label {
+            color: white;
+            font-size: 0.95rem;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .progress-bar-container {
+            width: 100%;
+            height: 12px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #1976d2, #42a5f5, #64b5f6, #90caf9);
+            background-size: 300% 100%;
+            border-radius: 10px;
+            transition: width 0.5s ease;
+            box-shadow: 
+                0 0 10px rgba(100, 181, 246, 0.5),
+                0 0 20px rgba(100, 181, 246, 0.3),
+                0 0 30px rgba(100, 181, 246, 0.1);
+            animation: shimmer 2s linear infinite;
+        }
+
+        @keyframes shimmer {
+            0% { background-position: 100% 0; }
+            100% { background-position: -100% 0; }
+        }
+
+        .progress-text {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.85rem;
+            margin-top: 8px;
+            text-align: center;
+        }
+
+        /* Adhkar Cards */
+        .adhkar-container {
+            width: 100%;
+            max-width: 400px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .adhkar-card {
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 20px;
+            padding: 20px;
+            color: white;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .adhkar-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #1976d2, #64b5f6);
+        }
+
+        .adhkar-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .adhkar-card.completed {
+            background: rgba(76, 175, 80, 0.15);
+            border-color: rgba(76, 175, 80, 0.4);
+        }
+
+        .adhkar-card.completed::before {
+            background: linear-gradient(90deg, #388e3c, #66bb6a);
+        }
+
+        .dhikr-text {
+            font-family: 'Amiri', serif;
+            font-size: 1.2rem;
+            line-height: 2;
+            text-align: center;
+            margin-bottom: 15px;
+            font-weight: 400;
+        }
+
+        .dhikr-translation {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.7);
+            text-align: center;
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+
+        .dhikr-counter {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .counter-btn {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #1976d2, #42a5f5);
+            border: none;
+            color: white;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(25, 118, 210, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .counter-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(25, 118, 210, 0.6);
+        }
+
+        .counter-btn:active {
+            transform: scale(0.95);
+        }
+
+        .counter-display {
+            font-size: 1.4rem;
+            font-weight: 700;
+            min-width: 55px;
+            text-align: center;
+            color: #64b5f6;
+            text-shadow: 0 0 10px rgba(100, 181, 246, 0.5);
+        }
+
+        .counter-target {
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .check-icon {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            font-size: 1.3rem;
+            color: #4caf50;
+            opacity: 0;
+            transform: scale(0);
+            transition: all 0.3s ease;
+        }
+
+        .adhkar-card.completed .check-icon {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* Section Title */
+        .section-title {
+            color: white;
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-align: center;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Hidden sections */
+        .section-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .section-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Reset Button */
+        .reset-section {
+            margin-top: 20px;
+        }
+
+        .reset-btn {
+            background: rgba(244, 67, 54, 0.2);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(244, 67, 54, 0.4);
+            color: white;
+            padding: 10px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-family: 'Cairo', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        .reset-btn:hover {
+            background: rgba(244, 67, 54, 0.3);
+            transform: scale(1.05);
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .app-name {
+                font-size: 2rem;
+            }
+
+            .dhikr-text {
+                font-size: 1.1rem;
+            }
+
+            .tab-btn {
+                padding: 10px 20px;
+                font-size: 0.9rem;
+            }
+
+            .adhkar-card {
+                padding: 15px;
+            }
+
+            .main-content {
+                padding: 15px;
+            }
+        }
+
+        /* Wave Animation at bottom */
+        .wave-bottom {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            z-index: 5;
+            pointer-events: none;
+        }
+
+        .wave {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 200%;
+            height: 100%;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'%3E%3Cpath fill='rgba(100, 181, 246, 0.2)' d='M0,160L48,170.7C96,181,192,203,288,197.3C384,192,480,160,576,165.3C672,171,768,213,864,218.7C960,224,1056,192,1152,165.3C1248,139,1344,117,1392,106.7L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z'%3E%3C/path%3E%3C/svg%3E") repeat-x;
+            background-size: 50% 100%;
+            animation: wave 10s linear infinite;
+        }
+
+        .wave:nth-child(2) {
+            bottom: 10px;
+            opacity: 0.5;
+            animation: wave 15s linear infinite reverse;
+        }
+
+        .wave:nth-child(3) {
+            bottom: 20px;
+            opacity: 0.3;
+            animation: wave 20s linear infinite;
+        }
+
+        @keyframes wave {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* Decorative Islamic Pattern */
+        .islamic-pattern {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 300px;
+            height: 300px;
+            opacity: 0.03;
+            z-index: 2;
+            pointer-events: none;
+        }
+    </style>
+  <script data-arena-recording="true">(function(){
+"use strict";
+var SK="__arena_rec",RRWEB_CDN="https://cdn.jsdelivr.net/npm/rrweb@2.0.0-alpha.4/dist/rrweb.min.js";
+var MAX_RECORDING_MS=600000,MAX_RRWEB_EVENTS=30000,MAX_INTERACTIONS=5000,MAX_CURSOR_POINTS=10000,recStopped=false;
+var stored=null;try{var raw=sessionStorage.getItem(SK);if(raw)stored=JSON.parse(raw);}catch(ex){}
+var meta=stored?stored.m||null:null,rrwebEvents=stored?stored.r||[]:[],rrwebStarted=false,startTime=stored?stored.st||Date.now():Date.now();
+var interactions=stored?stored.i||[]:[],cursorPath=stored?stored.c||[]:[],lastCursorSample=0,lastScrollSample=0;
+var pageHeight=document.documentElement.scrollHeight;
+var viewport={width:window.innerWidth,height:window.innerHeight};
+function isCapped(){if(recStopped)return true;if(Date.now()-startTime>=MAX_RECORDING_MS){recStopped=true;return true;}return false;}
+function persist(){try{var d=JSON.stringify({r:rrwebEvents,i:interactions,c:cursorPath,m:meta,st:startTime});sessionStorage.setItem(SK,d);}catch(ex){rrwebEvents=rrwebEvents.slice(Math.floor(rrwebEvents.length/2));try{sessionStorage.setItem(SK,JSON.stringify({r:rrwebEvents,i:interactions,c:cursorPath,m:meta,st:startTime}));}catch(ex2){}}}
+setInterval(persist,5000);
+window.addEventListener("resize",function(){viewport={width:window.innerWidth,height:window.innerHeight};pageHeight=document.documentElement.scrollHeight;});
+document.addEventListener("click",function(e){if(isCapped()||interactions.length>=MAX_INTERACTIONS)return;var el=e.target;var tag=el.tagName?el.tagName.toLowerCase():"";var text=(el.textContent||"").trim().substring(0,80);var classes=el.className&&typeof el.className==="string"?el.className.substring(0,120):"";interactions.push({type:"click",t:Date.now()-startTime,x:Math.round(e.clientX),y:Math.round(e.clientY),element:{tag:tag,text:text,classes:classes}});},true);
+window.addEventListener("scroll",function(){if(isCapped()||interactions.length>=MAX_INTERACTIONS)return;var now=Date.now();if(now-lastScrollSample<200)return;lastScrollSample=now;var scrollY=Math.round(window.scrollY||window.pageYOffset||0);var depthPct=pageHeight>viewport.height?Math.min(100,Math.round(((scrollY+viewport.height)/pageHeight)*100)):100;interactions.push({type:"scroll",t:now-startTime,y:scrollY,depth_pct:depthPct});},{passive:true});
+document.addEventListener("mousemove",function(e){if(isCapped()||cursorPath.length>=MAX_CURSOR_POINTS)return;var now=Date.now();if(now-lastCursorSample<250)return;lastCursorSample=now;cursorPath.push([Math.round(e.clientX),Math.round(e.clientY),now-startTime]);},{passive:true});
+document.addEventListener("keydown",function(e){if(isCapped()||interactions.length>=MAX_INTERACTIONS)return;if(e.target&&(e.target.tagName==="INPUT"||e.target.tagName==="TEXTAREA"))return;interactions.push({type:"keydown",t:Date.now()-startTime,key:e.key});},true);
+function buildAnalytics(){if(!meta)return null;var ph=document.documentElement.scrollHeight;var maxScroll=0,clickElements={},firstClick=null,firstScroll=null,totalDistance=0;for(var i=0;i<interactions.length;i++){var ev=interactions[i];if(ev.type==="scroll"){if(ev.depth_pct>maxScroll)maxScroll=ev.depth_pct;if(!firstScroll)firstScroll=ev.t;}if(ev.type==="click"){if(!firstClick)firstClick=ev.t;var key=ev.element.tag+":"+ev.element.text.substring(0,30);clickElements[key]=true;}}for(var j=1;j<cursorPath.length;j++){var dx=cursorPath[j][0]-cursorPath[j-1][0];var dy=cursorPath[j][1]-cursorPath[j-1][1];totalDistance+=Math.sqrt(dx*dx+dy*dy);}var duration=Date.now()-startTime;var clickHeatmap=[];for(var k=0;k<interactions.length;k++){if(interactions[k].type==="click")clickHeatmap.push([interactions[k].x,interactions[k].y]);}return{generation_id:meta.generationId,tournament_id:meta.tournamentId,started_at:new Date(startTime).toISOString(),ended_at:new Date().toISOString(),duration_ms:duration,viewport:viewport,page_height:ph,interactions:interactions,cursor_path:cursorPath,click_heatmap:clickHeatmap,summary:{total_clicks:clickHeatmap.length,total_scrolls:interactions.filter(function(e){return e.type==="scroll";}).length,max_scroll_depth_pct:maxScroll,unique_elements_clicked:Object.keys(clickElements).length,time_to_first_click_ms:firstClick,time_to_first_scroll_ms:firstScroll,cursor_distance_px:Math.round(totalDistance),active_time_ms:duration}};}
+function loadRrweb(){if(rrwebStarted)return;rrwebStarted=true;var s=document.createElement("script");s.src=RRWEB_CDN;s.onload=function(){var rec=(window.rrweb&&window.rrweb.record)||window.rrwebRecord;if(!rec)return;rec({emit:function(event){if(rrwebEvents.length>=MAX_RRWEB_EVENTS||isCapped())return;rrwebEvents.push(event);}});};s.onerror=function(){};document.head.appendChild(s);}
+window.addEventListener("message",function(e){if(!e.data||typeof e.data.type!=="string")return;if(e.data.type==="arena:init"){if(!meta)startTime=Date.now();meta={generationId:e.data.generationId||e.data.modelId,tournamentId:e.data.tournamentId};persist();loadRrweb();if(e.source)e.source.postMessage({type:"arena:init-ack",generationId:meta.generationId},"*");}if(e.data.type==="arena:flush"){var resp={type:"arena:recording-data",generationId:meta?meta.generationId:null,rrwebEvents:rrwebEvents,analytics:buildAnalytics()};try{sessionStorage.removeItem(SK);}catch(ex){}if(e.source)e.source.postMessage(resp,"*");}});
+loadRrweb();
+})();</script>
+  <script data-arena-views="true">(function(){var isTop=false;try{isTop=window.self===window.top;}catch(e){}if(!isTop)return;window.__ARENA_META={generationId:"glm-4.6",tournamentId:"dee180d2-d63e-4121-84a3-7ce01c15b2cd"};var payload={tournamentId:"dee180d2-d63e-4121-84a3-7ce01c15b2cd",modelId:"glm-4.6"};try{var r=document.referrer;if(r){var u=new URL(r);payload.referrerDomain=u.hostname;}}catch(e){}try{var vid=null;try{vid=localStorage.getItem('arena_vid');}catch(e){}if(!vid){vid=typeof crypto!=="undefined"&&crypto.randomUUID?crypto.randomUUID():(Date.now().toString(36)+Math.random().toString(36).slice(2)).slice(0,32);try{localStorage.setItem('arena_vid',vid);}catch(e){}}if(vid)payload.viewerId=vid;}catch(e){}try{fetch("https://www.designarena.ai/api/agon/page-views",{"method":"POST","headers":{"Content-Type":"application/json"},"body":JSON.stringify(payload),"keepalive":true});}catch(e){}})();</script>
+
+
+    <!-- Video Background -->
+    <div class="video-background">
+        <video autoplay="" muted="" loop="" playsinline="" id="seaVideo">
+            <source src="https://assets.mixkit.co/videos/preview/mixkit-waves-in-the-water-1164-large.mp4" type="video/mp4">
+        </video>
+    </div>
+
+    <!-- Stars Container -->
+    <div class="stars-container" id="starsContainer"><div class="star" style="left: 13.3631%; top: 51.2608%; animation-delay: 0.451904s; animation-duration: 1.75244s; width: 3.57191px; height: 3.57191px;"></div><div class="star" style="left: 2.95624%; top: 3.17178%; animation-delay: 1.41451s; animation-duration: 2.78407s; width: 2.41313px; height: 2.41313px;"></div><div class="star" style="left: 7.21704%; top: 69.3038%; animation-delay: 0.563447s; animation-duration: 1.64746s; width: 2.96125px; height: 2.96125px;"></div><div class="star" style="left: 89.4035%; top: 14.3222%; animation-delay: 0.357662s; animation-duration: 2.27628s; width: 3.26409px; height: 3.26409px;"></div><div class="star" style="left: 15.8345%; top: 13.0308%; animation-delay: 1.33118s; animation-duration: 1.05325s; width: 3.9117px; height: 3.9117px;"></div><div class="star" style="left: 50.6401%; top: 78.5084%; animation-delay: 0.892109s; animation-duration: 1.6666s; width: 3.51594px; height: 3.51594px;"></div><div class="star" style="left: 38.6097%; top: 38.8926%; animation-delay: 0.602623s; animation-duration: 2.25884s; width: 1.71011px; height: 1.71011px;"></div><div class="star" style="left: 58.419%; top: 92.4853%; animation-delay: 0.136704s; animation-duration: 1.86605s; width: 1.33964px; height: 1.33964px;"></div><div class="star" style="left: 82.9795%; top: 29.3283%; animation-delay: 1.31723s; animation-duration: 1.56011s; width: 3.4814px; height: 3.4814px;"></div><div class="star" style="left: 26.2842%; top: 81.2092%; animation-delay: 1.57986s; animation-duration: 2.86873s; width: 2.5769px; height: 2.5769px;"></div><div class="star" style="left: 80.2568%; top: 21.3723%; animation-delay: 0.24284s; animation-duration: 2.89439s; width: 1.29036px; height: 1.29036px;"></div><div class="star" style="left: 53.617%; top: 9.43511%; animation-delay: 1.9706s; animation-duration: 2.02218s; width: 3.29998px; height: 3.29998px;"></div><div class="star" style="left: 24.2686%; top: 79.8865%; animation-delay: 1.02564s; animation-duration: 1.45207s; width: 2.33852px; height: 2.33852px;"></div><div class="star" style="left: 65.9548%; top: 41.4175%; animation-delay: 1.6496s; animation-duration: 2.27267s; width: 3.44206px; height: 3.44206px;"></div><div class="star" style="left: 3.59921%; top: 6.67083%; animation-delay: 0.00668456s; animation-duration: 1.64365s; width: 1.03486px; height: 1.03486px;"></div><div class="star" style="left: 79.5656%; top: 5.02906%; animation-delay: 1.7742s; animation-duration: 1.17809s; width: 3.02853px; height: 3.02853px;"></div><div class="star" style="left: 17.9087%; top: 37.7794%; animation-delay: 1.47842s; animation-duration: 1.42404s; width: 2.4398px; height: 2.4398px;"></div><div class="star" style="left: 56.4596%; top: 44.6327%; animation-delay: 1.72958s; animation-duration: 1.10925s; width: 1.27876px; height: 1.27876px;"></div><div class="star" style="left: 52.9487%; top: 80.7637%; animation-delay: 0.634605s; animation-duration: 2.15796s; width: 3.433px; height: 3.433px;"></div><div class="star" style="left: 66.1544%; top: 3.17287%; animation-delay: 1.3061s; animation-duration: 2.05395s; width: 2.05681px; height: 2.05681px;"></div><div class="star" style="left: 33.9392%; top: 89.1757%; animation-delay: 0.38991s; animation-duration: 2.53606s; width: 3.40489px; height: 3.40489px;"></div><div class="star" style="left: 73.1046%; top: 32.5981%; animation-delay: 0.482956s; animation-duration: 2.13901s; width: 2.59925px; height: 2.59925px;"></div><div class="star" style="left: 32.4917%; top: 54.1312%; animation-delay: 0.912264s; animation-duration: 1.85674s; width: 3.9243px; height: 3.9243px;"></div><div class="star" style="left: 13.218%; top: 43.7603%; animation-delay: 1.87726s; animation-duration: 1.51907s; width: 3.95868px; height: 3.95868px;"></div><div class="star" style="left: 91.7727%; top: 72.1311%; animation-delay: 0.72295s; animation-duration: 2.52951s; width: 2.3623px; height: 2.3623px;"></div><div class="star" style="left: 34.1582%; top: 61.0122%; animation-delay: 0.713262s; animation-duration: 1.33498s; width: 3.46691px; height: 3.46691px;"></div><div class="star" style="left: 98.7078%; top: 80.4736%; animation-delay: 0.0431707s; animation-duration: 2.76909s; width: 3.98941px; height: 3.98941px;"></div><div class="star" style="left: 18.8559%; top: 59.5344%; animation-delay: 1.21825s; animation-duration: 2.3463s; width: 3.00413px; height: 3.00413px;"></div><div class="star" style="left: 31.2731%; top: 67.417%; animation-delay: 0.626941s; animation-duration: 2.11391s; width: 3.67956px; height: 3.67956px;"></div><div class="star" style="left: 74.6517%; top: 31.3509%; animation-delay: 1.43266s; animation-duration: 1.47238s; width: 2.58824px; height: 2.58824px;"></div><div class="star" style="left: 73.1793%; top: 15.351%; animation-delay: 1.64831s; animation-duration: 1.81834s; width: 1.31224px; height: 1.31224px;"></div><div class="star" style="left: 99.4886%; top: 60.5133%; animation-delay: 0.654512s; animation-duration: 1.75939s; width: 3.77718px; height: 3.77718px;"></div><div class="star" style="left: 88.572%; top: 23.6426%; animation-delay: 0.415246s; animation-duration: 1.04728s; width: 3.20808px; height: 3.20808px;"></div><div class="star" style="left: 32.4654%; top: 22.1298%; animation-delay: 0.350891s; animation-duration: 2.78904s; width: 1.99379px; height: 1.99379px;"></div><div class="star" style="left: 61.4769%; top: 82.0556%; animation-delay: 0.568545s; animation-duration: 2.01285s; width: 1.29753px; height: 1.29753px;"></div><div class="star" style="left: 86.7071%; top: 89.6922%; animation-delay: 1.78395s; animation-duration: 2.1325s; width: 3.6221px; height: 3.6221px;"></div><div class="star" style="left: 96.3657%; top: 50.8264%; animation-delay: 0.920852s; animation-duration: 2.25411s; width: 2.5645px; height: 2.5645px;"></div><div class="star" style="left: 71.2002%; top: 27.0074%; animation-delay: 1.70716s; animation-duration: 1.39742s; width: 1.14076px; height: 1.14076px;"></div><div class="star" style="left: 64.5219%; top: 45.9181%; animation-delay: 1.42784s; animation-duration: 2.34502s; width: 1.61613px; height: 1.61613px;"></div><div class="star" style="left: 36.8914%; top: 89.5%; animation-delay: 1.93224s; animation-duration: 1.91677s; width: 2.84125px; height: 2.84125px;"></div><div class="star" style="left: 5.87675%; top: 77.8726%; animation-delay: 1.33947s; animation-duration: 1.09882s; width: 3.56062px; height: 3.56062px;"></div><div class="star" style="left: 41.2621%; top: 15.3027%; animation-delay: 1.24006s; animation-duration: 1.86372s; width: 2.63959px; height: 2.63959px;"></div><div class="star" style="left: 30.4571%; top: 34.1962%; animation-delay: 0.629565s; animation-duration: 2.72043s; width: 2.51642px; height: 2.51642px;"></div><div class="star" style="left: 90.2074%; top: 35.8827%; animation-delay: 1.77865s; animation-duration: 1.22887s; width: 2.12556px; height: 2.12556px;"></div><div class="star" style="left: 12.373%; top: 55.515%; animation-delay: 1.33182s; animation-duration: 1.60353s; width: 1.12102px; height: 1.12102px;"></div><div class="star" style="left: 36.559%; top: 50.08%; animation-delay: 0.214315s; animation-duration: 1.39157s; width: 3.63585px; height: 3.63585px;"></div><div class="star" style="left: 82.1986%; top: 52.0837%; animation-delay: 0.662385s; animation-duration: 2.30071s; width: 3.02664px; height: 3.02664px;"></div><div class="star" style="left: 86.6929%; top: 59.8726%; animation-delay: 1.23201s; animation-duration: 1.92279s; width: 2.44075px; height: 2.44075px;"></div><div class="star" style="left: 35.4159%; top: 1.83668%; animation-delay: 1.54585s; animation-duration: 1.27775s; width: 2.19941px; height: 2.19941px;"></div><div class="star" style="left: 59.4656%; top: 56.0306%; animation-delay: 1.54525s; animation-duration: 2.47747s; width: 1.56084px; height: 1.56084px;"></div><div class="star" style="left: 30.759%; top: 79.416%; animation-delay: 1.64299s; animation-duration: 2.0115s; width: 3.72019px; height: 3.72019px;"></div><div class="star" style="left: 62.9595%; top: 62.5112%; animation-delay: 0.808958s; animation-duration: 1.74725s; width: 2.89819px; height: 2.89819px;"></div><div class="star" style="left: 2.99911%; top: 25.5043%; animation-delay: 0.132495s; animation-duration: 1.46422s; width: 2.49838px; height: 2.49838px;"></div><div class="star" style="left: 78.1018%; top: 52.5226%; animation-delay: 0.309032s; animation-duration: 2.04401s; width: 2.98919px; height: 2.98919px;"></div><div class="star" style="left: 6.31449%; top: 36.4788%; animation-delay: 1.90464s; animation-duration: 2.29588s; width: 3.92189px; height: 3.92189px;"></div><div class="star" style="left: 33.0563%; top: 60.6329%; animation-delay: 0.573438s; animation-duration: 2.04691s; width: 2.51325px; height: 2.51325px;"></div><div class="star" style="left: 41.5023%; top: 17.7967%; animation-delay: 1.85869s; animation-duration: 1.5395s; width: 1.26542px; height: 1.26542px;"></div><div class="star" style="left: 37.7238%; top: 16.5404%; animation-delay: 1.69808s; animation-duration: 1.56271s; width: 1.97207px; height: 1.97207px;"></div><div class="star" style="left: 20.7985%; top: 40.2446%; animation-delay: 1.23883s; animation-duration: 1.02957s; width: 2.63202px; height: 2.63202px;"></div><div class="star" style="left: 48.7938%; top: 64.765%; animation-delay: 0.116102s; animation-duration: 1.47515s; width: 2.63504px; height: 2.63504px;"></div><div class="star" style="left: 30.8469%; top: 9.4835%; animation-delay: 0.664597s; animation-duration: 2.83394s; width: 2.63787px; height: 2.63787px;"></div><div class="star" style="left: 10.6601%; top: 12.8085%; animation-delay: 0.264068s; animation-duration: 1.29941s; width: 1.46905px; height: 1.46905px;"></div><div class="star" style="left: 76.473%; top: 22.9994%; animation-delay: 1.94197s; animation-duration: 1.4438s; width: 1.41958px; height: 1.41958px;"></div><div class="star" style="left: 32.9266%; top: 52.2727%; animation-delay: 1.18574s; animation-duration: 1.8176s; width: 2.18132px; height: 2.18132px;"></div><div class="star" style="left: 14.7883%; top: 8.97496%; animation-delay: 0.306089s; animation-duration: 2.07412s; width: 2.84712px; height: 2.84712px;"></div><div class="star" style="left: 48.0583%; top: 79.5034%; animation-delay: 0.14887s; animation-duration: 1.11741s; width: 3.62014px; height: 3.62014px;"></div><div class="star" style="left: 85.1374%; top: 43.4583%; animation-delay: 1.00745s; animation-duration: 2.84005s; width: 1.45486px; height: 1.45486px;"></div><div class="star" style="left: 45.4056%; top: 18.9494%; animation-delay: 0.542157s; animation-duration: 1.85978s; width: 2.14329px; height: 2.14329px;"></div><div class="star" style="left: 33.2218%; top: 6.10173%; animation-delay: 0.0894745s; animation-duration: 2.23054s; width: 1.53991px; height: 1.53991px;"></div><div class="star" style="left: 16.3954%; top: 2.86293%; animation-delay: 1.722s; animation-duration: 2.78466s; width: 1.12493px; height: 1.12493px;"></div><div class="star" style="left: 30.6803%; top: 3.23449%; animation-delay: 0.594173s; animation-duration: 1.19675s; width: 3.54732px; height: 3.54732px;"></div><div class="star" style="left: 48.8952%; top: 37.5586%; animation-delay: 1.78726s; animation-duration: 1.69213s; width: 2.74095px; height: 2.74095px;"></div><div class="star" style="left: 82.2373%; top: 28.5041%; animation-delay: 1.09536s; animation-duration: 1.61793s; width: 2.86076px; height: 2.86076px;"></div><div class="star" style="left: 67.9187%; top: 17.0318%; animation-delay: 1.28798s; animation-duration: 1.87899s; width: 3.6922px; height: 3.6922px;"></div><div class="star" style="left: 56.2847%; top: 18.1645%; animation-delay: 0.208607s; animation-duration: 1.68359s; width: 3.10356px; height: 3.10356px;"></div><div class="star" style="left: 8.67462%; top: 91.4106%; animation-delay: 1.19083s; animation-duration: 1.24436s; width: 1.92921px; height: 1.92921px;"></div><div class="star" style="left: 70.7937%; top: 63.8597%; animation-delay: 1.75792s; animation-duration: 1.2355s; width: 2.16663px; height: 2.16663px;"></div><div class="star" style="left: 98.5536%; top: 87.3879%; animation-delay: 0.767978s; animation-duration: 2.72755s; width: 3.16421px; height: 3.16421px;"></div><div class="star" style="left: 98.2424%; top: 3.11638%; animation-delay: 0.478325s; animation-duration: 2.31628s; width: 2.64369px; height: 2.64369px;"></div><div class="star" style="left: 51.5001%; top: 8.99487%; animation-delay: 0.0201203s; animation-duration: 2.21007s; width: 2.01887px; height: 2.01887px;"></div><div class="star" style="left: 90.6404%; top: 9.65346%; animation-delay: 1.24348s; animation-duration: 1.88543s; width: 1.21398px; height: 1.21398px;"></div><div class="star" style="left: 22.9328%; top: 97.9059%; animation-delay: 0.425146s; animation-duration: 1.22373s; width: 1.08766px; height: 1.08766px;"></div><div class="star" style="left: 59.4543%; top: 44.0057%; animation-delay: 0.993061s; animation-duration: 1.7935s; width: 3.98007px; height: 3.98007px;"></div><div class="star" style="left: 45.6576%; top: 81.8643%; animation-delay: 0.76938s; animation-duration: 2.781s; width: 2.11673px; height: 2.11673px;"></div><div class="star" style="left: 76.2809%; top: 35.3012%; animation-delay: 1.8108s; animation-duration: 2.35099s; width: 3.16481px; height: 3.16481px;"></div><div class="star" style="left: 38.6127%; top: 52.2897%; animation-delay: 0.901111s; animation-duration: 2.93473s; width: 1.61381px; height: 1.61381px;"></div><div class="star" style="left: 27.9832%; top: 8.5645%; animation-delay: 1.55388s; animation-duration: 1.03046s; width: 1.27575px; height: 1.27575px;"></div><div class="star" style="left: 75.8282%; top: 82.7993%; animation-delay: 1.92552s; animation-duration: 2.51193s; width: 1.57701px; height: 1.57701px;"></div><div class="star" style="left: 99.7357%; top: 44.2441%; animation-delay: 0.212644s; animation-duration: 2.83741s; width: 1.93111px; height: 1.93111px;"></div><div class="star" style="left: 2.7811%; top: 9.28172%; animation-delay: 1.31491s; animation-duration: 2.15419s; width: 3.11727px; height: 3.11727px;"></div><div class="star" style="left: 70.6732%; top: 34.157%; animation-delay: 1.65353s; animation-duration: 2.53593s; width: 2.63205px; height: 2.63205px;"></div><div class="star" style="left: 36.5361%; top: 86.5024%; animation-delay: 0.953341s; animation-duration: 2.18338s; width: 2.57751px; height: 2.57751px;"></div><div class="star" style="left: 26.165%; top: 5.75073%; animation-delay: 1.59712s; animation-duration: 2.10831s; width: 3.75061px; height: 3.75061px;"></div><div class="star" style="left: 34.8765%; top: 76.2359%; animation-delay: 1.28069s; animation-duration: 1.52035s; width: 3.63506px; height: 3.63506px;"></div><div class="star" style="left: 40.6085%; top: 29.7727%; animation-delay: 1.76994s; animation-duration: 2.97091s; width: 3.02889px; height: 3.02889px;"></div><div class="star" style="left: 56.9097%; top: 33.0473%; animation-delay: 0.10963s; animation-duration: 1.56429s; width: 2.53749px; height: 2.53749px;"></div><div class="star" style="left: 21.7951%; top: 91.5331%; animation-delay: 1.6233s; animation-duration: 1.37653s; width: 2.69899px; height: 2.69899px;"></div><div class="star" style="left: 51.4681%; top: 73.7457%; animation-delay: 1.65465s; animation-duration: 2.46064s; width: 2.12961px; height: 2.12961px;"></div><div class="star" style="left: 4.357%; top: 53.6339%; animation-delay: 0.0488528s; animation-duration: 1.80254s; width: 3.84982px; height: 3.84982px;"></div><div class="star" style="left: 91.8039%; top: 66.7711%; animation-delay: 1.71123s; animation-duration: 2.02146s; width: 2.96827px; height: 2.96827px;"></div></div>
+
+    <!-- Islamic Pattern Background -->
+    <svg class="islamic-pattern" viewBox="0 0 100 100">
+        <defs>
+            <pattern id="pattern" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
+                <circle cx="10" cy="10" r="8" fill="none" stroke="white" stroke-width="0.5"></circle>
+                <circle cx="10" cy="10" r="4" fill="none" stroke="white" stroke-width="0.5"></circle>
+            </pattern>
+        </defs>
+        <rect width="100" height="100" fill="url(#pattern)"></rect>
+    </svg>
+
+    <!-- Wave Animation -->
+    <div class="wave-bottom">
+        <div class="wave"></div>
+        <div class="wave"></div>
+        <div class="wave"></div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- App Name -->
+        <h1 class="app-name">OUSSAMA</h1>
+
+        <!-- Tab Navigation -->
+        <div class="tab-nav">
+            <button class="tab-btn active" onclick="switchTab('morning')">
+                <i class="fas fa-sun"></i> أذكار الصباح
+            </button>
+            <button class="tab-btn" onclick="switchTab('evening')">
+                <i class="fas fa-moon"></i> أذكار المساء
+            </button>
+        </div>
+
+        <!-- Progress Section -->
+        <div class="progress-section">
+            <div class="progress-label">
+                <span>التقدم العام</span>
+                <span id="progressPercent">0%</span>
+            </div>
+            <div class="progress-bar-container">
+                <div class="progress-bar" id="progressBar" style="width: 0%"></div>
+            </div>
+            <div class="progress-text" id="progressText">0 من 17 مكتمل</div>
+        </div>
+
+        <!-- Morning Adhkar Section -->
+        <div class="section-content active" id="morningSection">
+            <h2 class="section-title">أذكار الصباح</h2>
+            <div class="adhkar-container" id="morningAdhkar"><div class="adhkar-card ">
+                    <i class="fas fa-check-circle check-icon"></i>
+                    <p class="dhikr-text">آيَةُ الْكُرْسِيِّ: اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ</p>
+                    <p class="dhikr-translation">آية الكرسي</p>
+                    <div class="dhikr-counter">
+                        <button class="counter-btn" onclick="decrementCount('morningAdhkar', 0)">
+                            <i class="fas fa-minus"></i>
+                        </button>
+                        <div>
+                            <span class="counter-display">0</span>
+                            <span class="counter-target">/ 1</span>
+                        </div>
+                        <button class="counter-btn" onclick="incrementCount('morningAdhkar', 0)">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                </div><div class="adhkar-card ">
+                    <i class="fas fa-check-circle check-icon"></i>
+                    <p class="dhikr-text">أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ</p>
+                    <p class="dhikr-translation">أصبحنا وأصبح الملك لله</p>
+                    <div class="dhikr-counter">
+                        <button class="counter-btn" onclick="decrementCount('morningAdhkar', 1)">
+                            <i class="fas fa-minus"></i>
+                        </button>
+                        <div>
+                            <span class="counter-display">0</span>
+                            <span class="counter-target">/ 1</span>
+                        </div>
+                        <button class="counter-btn" onclick="incrementCount('morningAdhkar', 1)">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                </div><div class="adhkar-card ">
+                    <i class="fas fa-check-circle check-icon"></i>
+                    <p class="dhikr-text">اللَّهُمَّ بِكَ أَصْبَحْنَا وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا وَبِكَ نَمُوتُ وَإِلَيْكَ النُّشُورُ</p>
+                    <p class="dhikr-translation">اللهم بك أصبحنا</p>
+                    <div class="dhikr-counter">
+                        <button class="counter-btn" onclick="decrementCount('morningAdhkar', 2)">
+                            <i class="fas fa-minus"></i>
+                        </button>
+                        <div>
+                            <span class="counter-display">0</span>
+                            <span class="counter-target">/ 1</span>
+                        </div>
+                        <button class="counter-btn" onclick="incrementCount('morningAdhkar', 2)">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                </div><div class="adhkar-card ">
+                    <i class="fas fa-check-circle check-icon"></i>
+                    <p class="dhikr-text">اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ لَكَ بِذَنْبِي، فَاغْفِرْ لِي، فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ</p>
+                    <p class="dhikr-translation">سيد الاستغفار</p>
+                    <div class="dhikr-counter">
+                        <button class="counter-btn" onclick="decrementCount('morningAdhkar', 3)">
+                            <i class="fas fa-minus"></i>
+                        </button>
+                        <div>
+                            <span class="counter-display">0</span>
+                            <span class="counter-target">/ 1</span>
+                        </div>
+                        <button class="counter-btn" onclick="incrementCount('morningAdhkar', 3)">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                </div><div class="adhkar-card ">
+                    <i class="fas fa-check-circle check-icon"></i>
+                    <p class="dhikr-text">اللَّهُمَّ إِنِّي أَصْبَحْتُ أُشْهِدُكَ، وَأُشْهِدُ حَمَلَةَ عَرْشِكَ، وَمَلَائِكَتَكَ، وَجَمِيعَ خَلْقِكَ، أَنَّكَ أَنْتَ اللَّهُ لَا إِلَهَ إِلَّا أَنْتَ، وَحْدَكَ لَا شَرِيكَ لَكَ، وَأَنَّ مُحَمَّدًا عَبْدُكَ وَرَسُولُكَ</p>
+                    <p class="dhikr-translation">شهادة الإسلام</p>
+                    <div class="dhikr-counter">
+                        <button class="counter-btn" onclick="decrementCount('morningAdhkar', 4)">
+                            <i class="fas fa-minus"></i>
+                        </button>
+                        <div>
+                            <span class="counter-display">0</span>
+                            <span class="counter-target">/ 4</span>
+                        </div>
+                        <button class="counter-btn" onclick="incrementCount('morningAdhkar', 4)">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                </div><div class="adhkar-card ">
+                    <i class="fas fa-check-circle check-icon"></i>
+                    <p class="dhikr-text">سُبْحَانَ اللَّهِ وَبِحَمْدِهِ</p>
+                    <p class="dhikr-translation">سبحان الله وبحمده</p>
+                    <div class="dhikr-counter">
+                        <button class="counter-btn" onclick="decrementCount('morningAdhkar', 5)">
+                            <i class="fas fa-minus"></i>
+                        </button>
+                        <div>
+                            <span class="counter-display">0</span>
+                            <span class="counter-target">/ 100</span>
+                        </div>
+                        <button class="counter-btn" onclick="incrementCount('morningAdhkar', 5)">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                </div><div class="adhkar-card ">
+                    <i class="fas fa-check-circle check-icon"></i>
+                    <p class="dhikr-text">لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ</p>
+                    <p class="dhikr-translation">لا إله إلا الله وحده لا شريك له</p>
+                    <div class="dhikr-counter">
+                        <button class="counter-btn" onclick="decrementCount('morningAdhkar', 6)">
+                            <i class="fas fa-minus"></i>
+                        </button>
+                        <div>
+                            <span class="counter-display">0</span>
+                            <span class="counter-target">/ 100</span>
+                        </div>
+                        <button class="counter-btn" onclick="incrementCount('morningAdhkar', 6)">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                </div><div class="adhkar-card ">
+                    <i class="fas fa-check-circle check-icon"></i>
+                    <p class="dhikr-text">اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا</p>
+                    <p class="dhikr-translation">اللهم إني أسألك علماً نافعاً</p>
+                    <div class="dhikr-counter">
+                        <button class="counter-btn" onclick="decrementCount('morningAdhkar', 7)">
+                            <i class="fas fa-minus"></i>
+                        </button>
+                        <div>
+                            <span class="counter-display">0</span>
+                            <span class="counter-target">/ 1</span>
+                        </div>
+                        <button class="counter-btn" onclick="incrementCount('morningAdhkar', 7)">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                </div><div class="adhkar-card ">
+                    <i class="fas fa-check-circle check-icon"></i>
+                    <p class="dhikr-text">أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ</p>
+                    <p class="dhikr-translation">أعوذ بكلمات الله التامات</p>
+                    <div class="dhikr-counter">
+                        <button class="counter-btn" onclick="decrementCount('morningAdhkar', 8)">
+                            <i class="fas fa-minus"></i>
+                        </button>
+                        <div>
+                            <span class="counter-display">0</span>
+                            <span class="counter-target">/ 3</span>
+                        </div>
+                        <button class="counter-btn" onclick="incrementCount('morningAdhkar', 8)">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                </div><div class="adhkar-card ">
+                    <i class="fas fa-check-circle check-icon"></i>
+                    <p class="dhikr-text">بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ، وَهُوَ السَّمِيعُ الْعَلِيمُ</p>
+                    <p class="dhikr-translation">أمان من كل شيء</p>
+                    <div class="dhikr-counter">
+                        <button class="counter-btn" onclick="decrementCount('morningAdhkar', 9)">
+                            <i class="fas fa-minus"></i>
+                        </button>
+                        <div>
+                            <span class="counter-display">0</span>
+                            <span class="counter-target">/ 3</span>
+                        </div>
+                        <button class="counter-btn" onclick="incrementCount('morningAdhkar', 9)">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                </div><div class="adhkar-card ">
+                    <i class="fas fa-check-circle check-icon"></i>
+                    <p class="dhikr-text">اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ</p>
+                    <p class="dhikr-translation">الصلاة على النبي</p>
+                    <div class="dhikr-counter">
+                        <button class="counter-btn" onclick="decrementCount('morningAdhkar', 10)">
+                            <i class="fas fa-minus"></i>
+                        </button>
+                        <div>
+                            <span class="counter-display">0</span>
+                            <span class="counter-target">/ 10</span>
+                        </div>
+                        <button class="counter-btn" onclick="incrementCount('morningAdhkar', 10)">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                </div><div class="adhkar-card ">
+                    <i class="fas fa-check-circle check-icon"></i>
+                    <p class="dhikr-text">اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحُزْنِ، وَأَعُوذُ بِكَ مِنَ الْعَجْزِ وَالْكَسَلِ</p>
+                    <p class="dhikr-translation">الاستعاذة من الهم والحزن</p>
+                    <div class="dhikr-counter">
+                        <button class="counter-btn" onclick="decrementCount('morningAdhkar', 11)">
+                            <i class="fas fa-minus"></i>
+                        </button>
+                        <div>
+                            <span class="counter-display">0</span>
+                            <span class="counter-target">/ 1</span>
+                        </div>
+                        <button class="counter-btn" onclick="incrementCount('morningAdhkar', 11)">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                </div><div class="adhkar-card ">
+                    <i class="fas fa-check-circle check-icon"></i>
+                    <p class="dhikr-text">يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ، أَصْلِحْ لِي شَأْنِي كُلَّهُ، وَلَا تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ</p>
+                    <p class="dhikr-translation">دعاء الاستغاثة</p>
+                    <div class="dhikr-counter">
+                        <button class="counter-btn" onclick="decrementCount('morningAdhkar', 12)">
+                            <i class="fas fa-minus"></i>
+                        </button>
+                        <div>
+                            <span class="counter-display">0</span>
+                            <span class="counter-target">/ 1</span>
+                        </div>
+                        <button class="counter-btn" onclick="incrementCount('morningAdhkar', 12)">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                </div><div class="adhkar-card ">
+                    <i class="fas fa-check-circle check-icon"></i>
+                    <p class="dhikr-text">سُبْحَانَ اللَّهِ</p>
+                    <p class="dhikr-translation">سبحان الله</p>
+                    <div class="dhikr-counter">
+                        <button class="counter-btn" onclick="decrementCount('morningAdhkar', 13)">
+                            <i class="fas fa-minus"></i>
+                        </button>
+                        <div>
+                            <span class="counter-display">0</span>
+                            <span class="counter-target">/ 33</span>
+                        </div>
+                        <button class="counter-btn" onclick="incrementCount('morningAdhkar', 13)">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                </div><div class="adhkar-card ">
+                    <i class="fas fa-check-circle check-icon"></i>
+                    <p class="dhikr-text">الْحَمْدُ لِلَّهِ</p>
+                    <p class="dhikr-translation">الحمد لله</p>
+                    <div class="dhikr-counter">
+                        <button class="counter-btn" onclick="decrementCount('morningAdhkar', 14)">
+                            <i class="fas fa-minus"></i>
+                        </button>
+                        <div>
+                            <span class="counter-display">0</span>
+                            <span class="counter-target">/ 33</span>
+                        </div>
+                        <button class="counter-btn" onclick="incrementCount('morningAdhkar', 14)">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                </div><div class="adhkar-card ">
+                    <i class="fas fa-check-circle check-icon"></i>
+                    <p class="dhikr-text">اللَّهُ أَكْبَرُ</p>
+                    <p class="dhikr-translation">الله أكبر</p>
+                    <div class="dhikr-counter">
+                        <button class="counter-btn" onclick="decrementCount('morningAdhkar', 15)">
+                            <i class="fas fa-minus"></i>
+                        </button>
+                        <div>
+                            <span class="counter-display">0</span>
+                            <span class="counter-target">/ 34</span>
+                        </div>
+                        <button class="counter-btn" onclick="incrementCount('morningAdhkar', 15)">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                </div><div class="adhkar-card ">
+                    <i class="fas fa-check-circle check-icon"></i>
+                    <p class="dhikr-text">لَا إِلَهَ إِلَّا اللَّهُ</p>
+                    <p class="dhikr-translation">لا إله إلا الله</p>
+                    <div class="dhikr-counter">
+                        <button class="counter-btn" onclick="decrementCount('morningAdhkar', 16)">
+                            <i class="fas fa-minus"></i>
+                        </button>
+                        <div>
+                            <span class="counter-display">0</span>
+                            <span class="counter-target">/ 100</span>
+                        </div>
+                        <button class="counter-btn" onclick="incrementCount('morningAdhkar', 16)">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                </div></div>
+            <div class="reset-section">
+                <button class="reset-btn" onclick="resetProgress('morning')">
+                    <i class="fas fa-redo"></i> إعادة تعيين
+                </button>
+            </div>
+        </div>
+
+        <!-- Evening Adhkar Section -->
+        <div class="section-content" id="eveningSection">
+            <h2 class="section-title">أذكار المساء</h2>
+            <div class="adhkar-container" id="eveningAdhkar"><div class="adhkar-card ">
+                    <i class="fas fa-check-circle check-icon"></i>
+                    <p class="dhikr-text">أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ</p>
+                    <p class="dhikr-translation">أمسينا وأمسى الملك لله</p>
+                    <div class="dhikr-counter">
+                        <button class="counter-btn" onclick="decrementCount('eveningAdhkar', 0)">
+                            <i class="fas fa-minus"></i>
+                        </button>
+                        <div>
+                            <span class="counter-display">0</span>
+                            <span class="counter-target">/ 1</span>
+                        </div>
+                        <button class="counter-btn" onclick="incrementCount('eveningAdhkar', 0)">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                </div><div class="adhkar-card ">
+                    <i class="fas fa-check-circle check-icon"></i>
+                    <p class="dhikr-text">اللَّهُمَّ بِكَ أَمْسَيْنَا وَبِكَ أَصْبَحْنَا، وَبِكَ نَحْيَا وَبِكَ نَمُوتُ وَإِلَيْكَ الْمَصِيرُ</p>
+                    <p class="dhikr-translation">اللهم بك أمسينا</p>
+                    <div class="dhikr-counter">
+                        <button class="counter-btn" onclick="decrementCount('eveningAdhkar', 1)">
+                            <i class="fas fa-minus"></i>
+                        </button>
+                        <div>
+                            <span class="counter-display">0</span>
+                            <span class="counter-target">/ 1</span>
+                        </div>
+                        <button class="counter-btn" onclick="incrementCount('eveningAdhkar', 1)">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                </div><div class="adhkar-card ">
+                    <i class="fas fa-check-circle check-icon"></i>
+                    <p class="dhikr-text">آيَةُ الْكُرْسِيِّ: اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ</p>
+                    <p class="dhikr-translation">آية الكرسي</p>
+                    <div class="dhikr-counter">
+                        <button class="counter-btn" onclick="decrementCount('eveningAdhkar', 2)">
+                            <i class="fas fa-minus"></i>
+                        </button>
+                        <div>
+                            <span class="counter-display">0</span>
+                            <span class="counter-target">/ 1</span>
+                        </div>
+                        <button class="counter-btn" onclick="incrementCount('eveningAdhkar', 2)">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                </div><div class="adhkar-card ">
+                    <i class="fas fa-check-circle check-icon"></i>
+                    <p class="dhikr-text">أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ</p>
+                    <p class="dhikr-translation">أعوذ بكلمات الله التامات</p>
+                    <div class="dhikr-counter">
+                        <button class="counter-btn" onclick="decrementCount('eveningAdhkar', 3)">
+                            <i class="fas fa-minus"></i>
+                        </button>
+                        <div>
+                            <span class="counter-display">0</span>
+                            <span class="counter-target">/ 3</span>
+                        </div>
+                        <button class="counter-btn" onclick="incrementCount('eveningAdhkar', 3)">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                </div><div class="adhkar-card ">
+                    <i class="fas fa-check-circle check-icon"></i>
+                    <p class="dhikr-text">اللَّهُمَّ بِاسْمِكَ أَمُوتُ وَأَحْيَا</p>
+                    <p class="dhikr-translation">اللهم باسمك أموت وأحيا</p>
+                    <div class="dhikr-counter">
+                        <button class="counter-btn" onclick="decrementCount('eveningAdhkar', 4)">
+                            <i class="fas fa-minus"></i>
+                        </button>
+                        <div>
+                            <span class="counter-display">0</span>
+                            <span class="counter-target">/ 1</span>
+                        </div>
+                        <button class="counter-btn" onclick="incrementCount('eveningAdhkar', 4)">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                </div><div class="adhkar-card ">
+                    <i class="fas fa-check-circle check-icon"></i>
+                    <p class="dhikr-text">اللَّهُمَّ إِنِّي أَسْلَمْتُ نَفْسِي إِلَيْكَ، وَفَوَّضْتُ أَمْرِي إِلَيْكَ، وَوَجَّهْتُ وَجْهِي إِلَيْكَ، وَأَلْجَأْتُ ظَهْرِي إِلَيْكَ، رَغْبَةً وَرَهْبَةً إِلَيْكَ</p>
+                    <p class="dhikr-translation">دعاء النوم</p>
+                    <div class="dhikr-counter">
+                        <button class="counter-btn" onclick="decrementCount('eveningAdhkar', 5)">
+                            <i class="fas fa-minus"></i>
+                        </button>
+                        <div>
+                            <span class="counter-display">0</span>
+                            <span class="counter-target">/ 1</span>
+                        </div>
+                        <button class="counter-btn" onclick="incrementCount('eveningAdhkar', 5)">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                </div><div class="adhkar-card ">
+                    <i class="fas fa-check-circle check-icon"></i>
+                    <p class="dhikr-text">اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحُزْنِ، وَأَعُوذُ بِكَ مِنَ الْعَجْزِ وَالْكَسَلِ، وَأَعُوذُ بِكَ مِنَ الْجُبْنِ وَالْبُخْلِ، وَأَعُوذُ بِكَ مِنْ قَهْرِ الرِّجَالِ وَذِلِّهِ</p>
+                    <p class="dhikr-translation">الاستعاذة الشاملة</p>
+                    <div class="dhikr-counter">
+                        <button class="counter-btn" onclick="decrementCount('eveningAdhkar', 6)">
+                            <i class="fas fa-minus"></i>
+                        </button>
+                        <div>
+                            <span class="counter-display">0</span>
+                            <span class="counter-target">/ 1</span>
+                        </div>
+                        <button class="counter-btn" onclick="incrementCount('eveningAdhkar', 6)">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                </div><div class="adhkar-card ">
+                    <i class="fas fa-check-circle check-icon"></i>
+                    <p class="dhikr-text">سُبْحَانَ اللَّهِ</p>
+                    <p class="dhikr-translation">سبحان الله</p>
+                    <div class="dhikr-counter">
+                        <button class="counter-btn" onclick="decrementCount('eveningAdhkar', 7)">
+                            <i class="fas fa-minus"></i>
+                        </button>
+                        <div>
+                            <span class="counter-display">0</span>
+                            <span class="counter-target">/ 33</span>
+                        </div>
+                        <button class="counter-btn" onclick="incrementCount('eveningAdhkar', 7)">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                </div><div class="adhkar-card ">
+                    <i class="fas fa-check-circle check-icon"></i>
+                    <p class="dhikr-text">الْحَمْدُ لِلَّهِ</p>
+                    <p class="dhikr-translation">الحمد لله</p>
+                    <div class="dhikr-counter">
+                        <button class="counter-btn" onclick="decrementCount('eveningAdhkar', 8)">
+                            <i class="fas fa-minus"></i>
+                        </button>
+                        <div>
+                            <span class="counter-display">0</span>
+                            <span class="counter-target">/ 33</span>
+                        </div>
+                        <button class="counter-btn" onclick="incrementCount('eveningAdhkar', 8)">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                </div><div class="adhkar-card ">
+                    <i class="fas fa-check-circle check-icon"></i>
+                    <p class="dhikr-text">اللَّهُ أَكْبَرُ</p>
+                    <p class="dhikr-translation">الله أكبر</p>
+                    <div class="dhikr-counter">
+                        <button class="counter-btn" onclick="decrementCount('eveningAdhkar', 9)">
+                            <i class="fas fa-minus"></i>
+                        </button>
+                        <div>
+                            <span class="counter-display">0</span>
+                            <span class="counter-target">/ 34</span>
+                        </div>
+                        <button class="counter-btn" onclick="incrementCount('eveningAdhkar', 9)">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                </div><div class="adhkar-card ">
+                    <i class="fas fa-check-circle check-icon"></i>
+                    <p class="dhikr-text">لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ</p>
+                    <p class="dhikr-translation">لا إله إلا الله وحده لا شريك له</p>
+                    <div class="dhikr-counter">
+                        <button class="counter-btn" onclick="decrementCount('eveningAdhkar', 10)">
+                            <i class="fas fa-minus"></i>
+                        </button>
+                        <div>
+                            <span class="counter-display">0</span>
+                            <span class="counter-target">/ 100</span>
+                        </div>
+                        <button class="counter-btn" onclick="incrementCount('eveningAdhkar', 10)">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                </div><div class="adhkar-card ">
+                    <i class="fas fa-check-circle check-icon"></i>
+                    <p class="dhikr-text">اللَّهُمَّ قِنِي عَذَابَكَ يَوْمَ تَبْعَثُ عِبَادَكَ</p>
+                    <p class="dhikr-translation">اللهم قني عذابك</p>
+                    <div class="dhikr-counter">
+                        <button class="counter-btn" onclick="decrementCount('eveningAdhkar', 11)">
+                            <i class="fas fa-minus"></i>
+                        </button>
+                        <div>
+                            <span class="counter-display">0</span>
+                            <span class="counter-target">/ 3</span>
+                        </div>
+                        <button class="counter-btn" onclick="incrementCount('eveningAdhkar', 11)">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                </div><div class="adhkar-card ">
+                    <i class="fas fa-check-circle check-icon"></i>
+                    <p class="dhikr-text">بِسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا</p>
+                    <p class="dhikr-translation">بسمك اللهم أموت وأحيا</p>
+                    <div class="dhikr-counter">
+                        <button class="counter-btn" onclick="decrementCount('eveningAdhkar', 12)">
+                            <i class="fas fa-minus"></i>
+                        </button>
+                        <div>
+                            <span class="counter-display">0</span>
+                            <span class="counter-target">/ 1</span>
+                        </div>
+                        <button class="counter-btn" onclick="incrementCount('eveningAdhkar', 12)">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                </div><div class="adhkar-card ">
+                    <i class="fas fa-check-circle check-icon"></i>
+                    <p class="dhikr-text">اللَّهُمَّ اغْفِرْ لِي مَا قَدَّمْتُ وَمَا أَخَّرْتُ، وَمَا أَسْرَرْتُ وَمَا أَعْلَنْتُ، وَمَا أَسْرَفْتُ، وَمَا أَنْتَ أَعْلَمُ بِهِ مِنِّي، أَنْتَ الْمُقَدِّمُ وَأَنْتَ الْمُؤَخِّرُ، لَا إِلَهَ إِلَّا أَنْتَ</p>
+                    <p class="dhikr-translation">دعاء الاستغفار</p>
+                    <div class="dhikr-counter">
+                        <button class="counter-btn" onclick="decrementCount('eveningAdhkar', 13)">
+                            <i class="fas fa-minus"></i>
+                        </button>
+                        <div>
+                            <span class="counter-display">0</span>
+                            <span class="counter-target">/ 1</span>
+                        </div>
+                        <button class="counter-btn" onclick="incrementCount('eveningAdhkar', 13)">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                </div><div class="adhkar-card ">
+                    <i class="fas fa-check-circle check-icon"></i>
+                    <p class="dhikr-text">اللَّهُمَّ أَسْلَمْتُ نَفْسِي إِلَيْكَ، وَفَوَّضْتُ أَمْرِي إِلَيْكَ، وَأَلْجَأْتُ ظَهْرِي إِلَيْكَ، رَغْبَةً وَرَهْبَةً إِلَيْكَ، لَا مَلْجَأَ وَلَا مَنْجَا مِنْكَ إِلَّا إِلَيْكَ</p>
+                    <p class="dhikr-translation">دعاء التفويض</p>
+                    <div class="dhikr-counter">
+                        <button class="counter-btn" onclick="decrementCount('eveningAdhkar', 14)">
+                            <i class="fas fa-minus"></i>
+                        </button>
+                        <div>
+                            <span class="counter-display">0</span>
+                            <span class="counter-target">/ 1</span>
+                        </div>
+                        <button class="counter-btn" onclick="incrementCount('eveningAdhkar', 14)">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                </div><div class="adhkar-card ">
+                    <i class="fas fa-check-circle check-icon"></i>
+                    <p class="dhikr-text">الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنَا وَسَقَانَا، وَكَفَانَا وَآوَانَا، فَكَمْ مِمَّنْ لَا كَافِيَ لَهُ وَلَا مُؤْوِيَ</p>
+                    <p class="dhikr-translation">دعاء بعد الطعام</p>
+                    <div class="dhikr-counter">
+                        <button class="counter-btn" onclick="decrementCount('eveningAdhkar', 15)">
+                            <i class="fas fa-minus"></i>
+                        </button>
+                        <div>
+                            <span class="counter-display">0</span>
+                            <span class="counter-target">/ 1</span>
+                        </div>
+                        <button class="counter-btn" onclick="incrementCount('eveningAdhkar', 15)">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                </div><div class="adhkar-card ">
+                    <i class="fas fa-check-circle check-icon"></i>
+                    <p class="dhikr-text">اللَّهُمَّ بَارِكْ لَنَا فِيمَا رَزَقْتَنَا، وَقِنَا عَذَابَ النَّارِ</p>
+                    <p class="dhikr-translation">دعاء بعد الطعام</p>
+                    <div class="dhikr-counter">
+                        <button class="counter-btn" onclick="decrementCount('eveningAdhkar', 16)">
+                            <i class="fas fa-minus"></i>
+                        </button>
+                        <div>
+                            <span class="counter-display">0</span>
+                            <span class="counter-target">/ 1</span>
+                        </div>
+                        <button class="counter-btn" onclick="incrementCount('eveningAdhkar', 16)">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                </div></div>
+            <div class="reset-section">
+                <button class="reset-btn" onclick="resetProgress('evening')">
+                    <i class="fas fa-redo"></i> إعادة تعيين
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Morning Adhkar Data - Expanded
+        const morningAdhkar = [
+            {
+                arabic: "آيَةُ الْكُرْسِيِّ: اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ",
+                translation: "آية الكرسي",
+                count: 0,
+                target: 1
+            },
+            {
+                arabic: "أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",
+                translation: "أصبحنا وأصبح الملك لله",
+                count: 0,
+                target: 1
+            },
+            {
+                arabic: "اللَّهُمَّ بِكَ أَصْبَحْنَا وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا وَبِكَ نَمُوتُ وَإِلَيْكَ النُّشُورُ",
+                translation: "اللهم بك أصبحنا",
+                count: 0,
+                target: 1
+            },
+            {
+                arabic: "اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ لَكَ بِذَنْبِي، فَاغْفِرْ لِي، فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ",
+                translation: "سيد الاستغفار",
+                count: 0,
+                target: 1
+            },
+            {
+                arabic: "اللَّهُمَّ إِنِّي أَصْبَحْتُ أُشْهِدُكَ، وَأُشْهِدُ حَمَلَةَ عَرْشِكَ، وَمَلَائِكَتَكَ، وَجَمِيعَ خَلْقِكَ، أَنَّكَ أَنْتَ اللَّهُ لَا إِلَهَ إِلَّا أَنْتَ، وَحْدَكَ لَا شَرِيكَ لَكَ، وَأَنَّ مُحَمَّدًا عَبْدُكَ وَرَسُولُكَ",
+                translation: "شهادة الإسلام",
+                count: 0,
+                target: 4
+            },
+            {
+                arabic: "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ",
+                translation: "سبحان الله وبحمده",
+                count: 0,
+                target: 100
+            },
+            {
+                arabic: "لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",
+                translation: "لا إله إلا الله وحده لا شريك له",
+                count: 0,
+                target: 100
+            },
+            {
+                arabic: "اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا",
+                translation: "اللهم إني أسألك علماً نافعاً",
+                count: 0,
+                target: 1
+            },
+            {
+                arabic: "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ",
+                translation: "أعوذ بكلمات الله التامات",
+                count: 0,
+                target: 3
+            },
+            {
+                arabic: "بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ، وَهُوَ السَّمِيعُ الْعَلِيمُ",
+                translation: "أمان من كل شيء",
+                count: 0,
+                target: 3
+            },
+            {
+                arabic: "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ",
+                translation: "الصلاة على النبي",
+                count: 0,
+                target: 10
+            },
+            {
+                arabic: "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحُزْنِ، وَأَعُوذُ بِكَ مِنَ الْعَجْزِ وَالْكَسَلِ",
+                translation: "الاستعاذة من الهم والحزن",
+                count: 0,
+                target: 1
+            },
+            {
+                arabic: "يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ، أَصْلِحْ لِي شَأْنِي كُلَّهُ، وَلَا تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ",
+                translation: "دعاء الاستغاثة",
+                count: 0,
+                target: 1
+            },
+            {
+                arabic: "سُبْحَانَ اللَّهِ",
+                translation: "سبحان الله",
+                count: 0,
+                target: 33
+            },
+            {
+                arabic: "الْحَمْدُ لِلَّهِ",
+                translation: "الحمد لله",
+                count: 0,
+                target: 33
+            },
+            {
+                arabic: "اللَّهُ أَكْبَرُ",
+                translation: "الله أكبر",
+                count: 0,
+                target: 34
+            },
+            {
+                arabic: "لَا إِلَهَ إِلَّا اللَّهُ",
+                translation: "لا إله إلا الله",
+                count: 0,
+                target: 100
+            }
+        ];
+
+        // Evening Adhkar Data - Expanded
+        const eveningAdhkar = [
+            {
+                arabic: "أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",
+                translation: "أمسينا وأمسى الملك لله",
+                count: 0,
+                target: 1
+            },
+            {
+                arabic: "اللَّهُمَّ بِكَ أَمْسَيْنَا وَبِكَ أَصْبَحْنَا، وَبِكَ نَحْيَا وَبِكَ نَمُوتُ وَإِلَيْكَ الْمَصِيرُ",
+                translation: "اللهم بك أمسينا",
+                count: 0,
+                target: 1
+            },
+            {
+                arabic: "آيَةُ الْكُرْسِيِّ: اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ",
+                translation: "آية الكرسي",
+                count: 0,
+                target: 1
+            },
+            {
+                arabic: "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ",
+                translation: "أعوذ بكلمات الله التامات",
+                count: 0,
+                target: 3
+            },
+            {
+                arabic: "اللَّهُمَّ بِاسْمِكَ أَمُوتُ وَأَحْيَا",
+                translation: "اللهم باسمك أموت وأحيا",
+                count: 0,
+                target: 1
+            },
+            {
+                arabic: "اللَّهُمَّ إِنِّي أَسْلَمْتُ نَفْسِي إِلَيْكَ، وَفَوَّضْتُ أَمْرِي إِلَيْكَ، وَوَجَّهْتُ وَجْهِي إِلَيْكَ، وَأَلْجَأْتُ ظَهْرِي إِلَيْكَ، رَغْبَةً وَرَهْبَةً إِلَيْكَ",
+                translation: "دعاء النوم",
+                count: 0,
+                target: 1
+            },
+            {
+                arabic: "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحُزْنِ، وَأَعُوذُ بِكَ مِنَ الْعَجْزِ وَالْكَسَلِ، وَأَعُوذُ بِكَ مِنَ الْجُبْنِ وَالْبُخْلِ، وَأَعُوذُ بِكَ مِنْ قَهْرِ الرِّجَالِ وَذِلِّهِ",
+                translation: "الاستعاذة الشاملة",
+                count: 0,
+                target: 1
+            },
+            {
+                arabic: "سُبْحَانَ اللَّهِ",
+                translation: "سبحان الله",
+                count: 0,
+                target: 33
+            },
+            {
+                arabic: "الْحَمْدُ لِلَّهِ",
+                translation: "الحمد لله",
+                count: 0,
+                target: 33
+            },
+            {
+                arabic: "اللَّهُ أَكْبَرُ",
+                translation: "الله أكبر",
+                count: 0,
+                target: 34
+            },
+            {
+                arabic: "لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",
+                translation: "لا إله إلا الله وحده لا شريك له",
+                count: 0,
+                target: 100
+            },
+            {
+                arabic: "اللَّهُمَّ قِنِي عَذَابَكَ يَوْمَ تَبْعَثُ عِبَادَكَ",
+                translation: "اللهم قني عذابك",
+                count: 0,
+                target: 3
+            },
+            {
+                arabic: "بِسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا",
+                translation: "بسمك اللهم أموت وأحيا",
+                count: 0,
+                target: 1
+            },
+            {
+                arabic: "اللَّهُمَّ اغْفِرْ لِي مَا قَدَّمْتُ وَمَا أَخَّرْتُ، وَمَا أَسْرَرْتُ وَمَا أَعْلَنْتُ، وَمَا أَسْرَفْتُ، وَمَا أَنْتَ أَعْلَمُ بِهِ مِنِّي، أَنْتَ الْمُقَدِّمُ وَأَنْتَ الْمُؤَخِّرُ، لَا إِلَهَ إِلَّا أَنْتَ",
+                translation: "دعاء الاستغفار",
+                count: 0,
+                target: 1
+            },
+            {
+                arabic: "اللَّهُمَّ أَسْلَمْتُ نَفْسِي إِلَيْكَ، وَفَوَّضْتُ أَمْرِي إِلَيْكَ، وَأَلْجَأْتُ ظَهْرِي إِلَيْكَ، رَغْبَةً وَرَهْبَةً إِلَيْكَ، لَا مَلْجَأَ وَلَا مَنْجَا مِنْكَ إِلَّا إِلَيْكَ",
+                translation: "دعاء التفويض",
+                count: 0,
+                target: 1
+            },
+            {
+                arabic: "الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنَا وَسَقَانَا، وَكَفَانَا وَآوَانَا، فَكَمْ مِمَّنْ لَا كَافِيَ لَهُ وَلَا مُؤْوِيَ",
+                translation: "دعاء بعد الطعام",
+                count: 0,
+                target: 1
+            },
+            {
+                arabic: "اللَّهُمَّ بَارِكْ لَنَا فِيمَا رَزَقْتَنَا، وَقِنَا عَذَابَ النَّارِ",
+                translation: "دعاء بعد الطعام",
+                count: 0,
+                target: 1
+            }
+        ];
+
+        // State
+        let currentTab = 'morning';
+        let morningProgress = JSON.parse(localStorage.getItem('morningProgress')) || JSON.parse(JSON.stringify(morningAdhkar));
+        let eveningProgress = JSON.parse(localStorage.getItem('eveningProgress')) || JSON.parse(JSON.stringify(eveningAdhkar));
+
+        // Initialize Stars
+        function createStars() {
+            const container = document.getElementById('starsContainer');
+            const starCount = 100;
+
+            for (let i = 0; i < starCount; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 2 + 's';
+                star.style.animationDuration = (Math.random() * 2 + 1) + 's';
+                star.style.width = (Math.random() * 3 + 1) + 'px';
+                star.style.height = star.style.width;
+                container.appendChild(star);
+            }
+        }
+
+        // Render Adhkar Cards
+        function renderAdhkar(containerId, adhkarData) {
+            const container = document.getElementById(containerId);
+            container.innerHTML = '';
+
+            adhkarData.forEach((dhikr, index) => {
+                const isCompleted = dhikr.count >= dhikr.target;
+                const card = document.createElement('div');
+                card.className = `adhkar-card ${isCompleted ? 'completed' : ''}`;
+                card.innerHTML = `
+                    <i class="fas fa-check-circle check-icon"></i>
+                    <p class="dhikr-text">${dhikr.arabic}</p>
+                    <p class="dhikr-translation">${dhikr.translation}</p>
+                    <div class="dhikr-counter">
+                        <button class="counter-btn" onclick="decrementCount('${containerId}', ${index})">
+                            <i class="fas fa-minus"></i>
+                        </button>
+                        <div>
+                            <span class="counter-display">${dhikr.count}</span>
+                            <span class="counter-target">/ ${dhikr.target}</span>
+                        </div>
+                        <button class="counter-btn" onclick="incrementCount('${containerId}', ${index})">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+
+            updateProgress();
+        }
+
+        // Increment Count
+        function incrementCount(containerId, index) {
+            const data = containerId === 'morningAdhkar' ? morningProgress : eveningProgress;
+            if (data[index].count < data[index].target) {
+                data[index].count++;
+                saveProgress();
+                renderAdhkar(containerId, data);
+            }
+        }
+
+        // Decrement Count
+        function decrementCount(containerId, index) {
+            const data = containerId === 'morningAdhkar' ? morningProgress : eveningProgress;
+            if (data[index].count > 0) {
+                data[index].count--;
+                saveProgress();
+                renderAdhkar(containerId, data);
+            }
+        }
+
+        // Save Progress
+        function saveProgress() {
+            localStorage.setItem('morningProgress', JSON.stringify(morningProgress));
+            localStorage.setItem('eveningProgress', JSON.stringify(eveningProgress));
+        }
+
+        // Reset Progress
+        function resetProgress(type) {
+            if (confirm('هل أنت متأكد من إعادة تعيين التقدم؟')) {
+                if (type === 'morning') {
+                    morningProgress = JSON.parse(JSON.stringify(morningAdhkar));
+                    renderAdhkar('morningAdhkar', morningProgress);
+                } else {
+                    eveningProgress = JSON.parse(JSON.stringify(eveningAdhkar));
+                    renderAdhkar('eveningAdhkar', eveningProgress);
+                }
+                saveProgress();
+            }
+        }
+
+        // Update Progress Bar
+        function updateProgress() {
+            const data = currentTab === 'morning' ? morningProgress : eveningProgress;
+            const total = data.length;
+            const completed = data.filter(d => d.count >= d.target).length;
+            const percent = Math.round((completed / total) * 100);
+
+            document.getElementById('progressBar').style.width = percent + '%';
+            document.getElementById('progressPercent').textContent = percent + '%';
+            document.getElementById('progressText').textContent = `${completed} من ${total} مكتمل`;
+        }
+
+        // Switch Tab
+        function switchTab(tab) {
+            currentTab = tab;
+            
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.section-content').forEach(section => section.classList.remove('active'));
+
+            event.target.closest('.tab-btn').classList.add('active');
+            
+            if (tab === 'morning') {
+                document.getElementById('morningSection').classList.add('active');
+                renderAdhkar('morningAdhkar', morningProgress);
+            } else {
+                document.getElementById('eveningSection').classList.add('active');
+                renderAdhkar('eveningAdhkar', eveningProgress);
+            }
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            createStars();
+            renderAdhkar('morningAdhkar', morningProgress);
+            renderAdhkar('eveningAdhkar', eveningProgress);
+        });
+    </script>
+
+
+                <script></script>
+            
+        
+    </body>
